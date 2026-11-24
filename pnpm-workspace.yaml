@@ -1,0 +1,15 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+onlyBuiltDependencies:
+  - esbuild
+  - workerd
+  - sharp
+  - leveldown
+
+allowBuilds:
+  esbuild: set this to true or false
+  leveldown: set this to true or false
+  sharp: set this to true or false
+  workerd: set this to true or false
