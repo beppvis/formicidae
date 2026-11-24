@@ -1,0 +1,22 @@
+name = "formicidae-worker"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[durable_objects]
+bindings = [
+  { name = "BOARD_DO", class_name = "BoardDO" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["BoardDO"]
+
+[vars]
+JWT_SECRET = "CHANGE_ME_SET_IN_CLOUDFLARE_DASHBOARD"
+CORS_ORIGIN = "http://localhost:5173"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "PLACEHOLDER_SET_AFTER_KV_CREATE"
+preview_id = "PLACEHOLDER_SET_AFTER_KV_CREATE"

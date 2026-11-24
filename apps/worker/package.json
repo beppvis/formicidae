@@ -1,0 +1,22 @@
+{
+  "name": "@formicidae/worker",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy",
+    "type-check": "tsc --noEmit",
+    "types": "wrangler types"
+  },
+  "dependencies": {
+    "@formicidae/types": "workspace:*",
+    "jose": "^5.9.6",
+    "yjs": "^13.6.20"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241218.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^3.99.0"
+  }
+}
