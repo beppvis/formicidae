@@ -51,6 +51,7 @@ export const WidgetContainer: React.FC<WidgetContainerProps> = ({
     startY: number;
     origX: number;
     origY: number;
+    dragging: boolean;
   } | null>(null);
 
   const resizeRef = useRef<{
@@ -104,14 +105,25 @@ export const WidgetContainer: React.FC<WidgetContainerProps> = ({
       startY: e.clientY,
       origX: widget.x,
       origY: widget.y,
+      dragging: false,
     };
-    e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const handleCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragRef.current) return;
-    const dx = (e.clientX - dragRef.current.startX) / scale;
-    const dy = (e.clientY - dragRef.current.startY) / scale;
+    const rawDx = e.clientX - dragRef.current.startX;
+    const rawDy = e.clientY - dragRef.current.startY;
+    if (!dragRef.current.dragging) {
+      if (Math.hypot(rawDx, rawDy) < 4) return;
+      dragRef.current.dragging = true;
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore
+      }
+    }
+    const dx = rawDx / scale;
+    const dy = rawDy / scale;
     onUpdate(widget.id, {
       x: Math.round(dragRef.current.origX + dx),
       y: Math.round(dragRef.current.origY + dy),
@@ -120,11 +132,14 @@ export const WidgetContainer: React.FC<WidgetContainerProps> = ({
 
   const handleCardPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragRef.current) return;
+    const wasDragging = dragRef.current.dragging;
     dragRef.current = null;
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    } catch {
-      // ignore
+    if (wasDragging) {
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // ignore
+      }
     }
   };
 

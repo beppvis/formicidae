@@ -146,6 +146,9 @@ export function useYjs(boardId: string, boardTitle = 'Untitled Board') {
         case 'image':
           widget = { ...base, type: 'image', src: '', caption: '', ...extra } as AnyWidget;
           break;
+        case 'pdf':
+          widget = { ...base, type: 'pdf', src: '', filename: '', ...extra } as AnyWidget;
+          break;
         case 'link':
           widget = {
             ...base,
@@ -257,6 +260,16 @@ export function useYjs(boardId: string, boardTitle = 'Untitled Board') {
     [getConnectionsMap]
   );
 
+  const updateConnection = useCallback(
+    (id: string, patch: Partial<Connection>) => {
+      const map = getConnectionsMap();
+      const existing = map.get(id);
+      if (!existing) return;
+      map.set(id, { ...existing, ...patch });
+    },
+    [getConnectionsMap]
+  );
+
   const deleteConnection = useCallback(
     (id: string) => {
       getConnectionsMap().delete(id);
@@ -300,6 +313,7 @@ export function useYjs(boardId: string, boardTitle = 'Untitled Board') {
     duplicateWidget,
     deleteWidget,
     addConnection,
+    updateConnection,
     deleteConnection,
     exportOpenFormat,
   };

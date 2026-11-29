@@ -1,6 +1,6 @@
 // ─── Widget Types ─────────────────────────────────────────────────────────────
 
-export type WidgetType = 'note' | 'image' | 'link' | 'todo' | 'board' | 'color';
+export type WidgetType = 'note' | 'image' | 'pdf' | 'link' | 'todo' | 'board' | 'color';
 
 export interface WidgetBase {
   id: string;
@@ -22,6 +22,12 @@ export interface ImageWidget extends WidgetBase {
   type: 'image';
   src: string;           // base64 data URL or asset path
   caption: string;
+}
+
+export interface PdfWidget extends WidgetBase {
+  type: 'pdf';
+  src: string;           // base64 data URL (application/pdf)
+  filename: string;
 }
 
 export interface LinkWidget extends WidgetBase {
@@ -56,6 +62,7 @@ export interface ColorWidget extends WidgetBase {
 export type AnyWidget =
   | NoteWidget
   | ImageWidget
+  | PdfWidget
   | LinkWidget
   | TodoWidget
   | BoardWidget
@@ -63,10 +70,15 @@ export type AnyWidget =
 
 // ─── Graph / Board ─────────────────────────────────────────────────────────────
 
+export type AnchorSide = 'top' | 'right' | 'bottom' | 'left';
+
 export interface Connection {
   id: string;
   fromWidgetId: string;
   toWidgetId: string;
+  fromSide?: AnchorSide;
+  toSide?: AnchorSide;
+  midOffset?: number;
 }
 
 export interface BoardGraph {
@@ -131,6 +143,7 @@ export type CardColor = (typeof CARD_COLORS)[number]['value'];
 export const DEFAULT_WIDGET_SIZES: Record<WidgetType, { width: number; height: number }> = {
   note:  { width: 280, height: 200 },
   image: { width: 320, height: 240 },
+  pdf:   { width: 360, height: 420 },
   link:  { width: 280, height: 180 },
   todo:  { width: 260, height: 240 },
   board: { width: 200, height: 160 },

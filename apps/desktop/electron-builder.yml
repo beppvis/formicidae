@@ -1,0 +1,20 @@
+appId: app.formicidae.desktop
+productName: Formicidae
+directories:
+  output: dist
+files:
+  - main.cjs
+  - package.json
+  - from: ../web/dist
+    to: web/dist
+linux:
+  target:
+    - AppImage
+    - tar.gz
+  category: Office
+mac:
+  target:
+    - dmg
+win:
+  target:
+    - nsis

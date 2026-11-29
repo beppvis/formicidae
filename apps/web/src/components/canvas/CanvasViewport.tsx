@@ -7,6 +7,7 @@ import { useCanvasStore } from '../../store/canvasStore';
 import { WidgetContainer } from '../widgets/WidgetContainer';
 import { NoteWidget } from '../widgets/NoteWidget';
 import { ImageWidget } from '../widgets/ImageWidget';
+import { PdfWidget } from '../widgets/PdfWidget';
 import { LinkWidget } from '../widgets/LinkWidget';
 import { TodoWidget } from '../widgets/TodoWidget';
 import { BoardWidget } from '../widgets/BoardWidget';
@@ -25,6 +26,7 @@ interface CanvasViewportProps {
   onDuplicateWidget: (id: string) => void;
   onDeleteWidget: (id: string) => void;
   onAddConnection: (fromId: string, toId: string) => void;
+  onUpdateConnection: (id: string, patch: Partial<Connection>) => void;
   onDeleteConnection: (id: string) => void;
   onOpenBoard: (boardId: string, label: string) => void;
 }
@@ -41,6 +43,7 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
   onDuplicateWidget,
   onDeleteWidget,
   onAddConnection,
+  onUpdateConnection,
   onDeleteConnection,
   onOpenBoard,
 }) => {
@@ -50,7 +53,6 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
     onPointerDown,
     onPointerMove,
     onPointerUp,
-    onWheel,
   } = useCanvas(containerRef);
 
   const connectingFromId = useCanvasStore((s) => s.connectingFromId);
@@ -79,7 +81,6 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
       onPointerDown={onPointerDown}
       onPointerMove={handlePointerMoveAll}
       onPointerUp={onPointerUp}
-      onWheel={onWheel}
       onDragOver={(e) => e.preventDefault()}
       onDrop={handleDrop}
       style={{
@@ -117,6 +118,8 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
         <ConnectionsLayer
           widgets={widgets}
           connections={connections}
+          scale={viewport.scale}
+          onUpdateConnection={onUpdateConnection}
           onDeleteConnection={onDeleteConnection}
         />
 
@@ -139,6 +142,9 @@ export const CanvasViewport: React.FC<CanvasViewportProps> = ({
             {widget.type === 'note' && <NoteWidget widget={widget} doc={doc} />}
             {widget.type === 'image' && (
               <ImageWidget widget={widget} onUpdate={onUpdateWidget} />
+            )}
+            {widget.type === 'pdf' && (
+              <PdfWidget widget={widget} onUpdate={onUpdateWidget} />
             )}
             {widget.type === 'link' && (
               <LinkWidget widget={widget} onUpdate={onUpdateWidget} />

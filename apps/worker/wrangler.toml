@@ -13,10 +13,9 @@ tag = "v1"
 new_sqlite_classes = ["BoardDO"]
 
 [vars]
-JWT_SECRET = "CHANGE_ME_SET_IN_CLOUDFLARE_DASHBOARD"
+JWT_SECRET = "4733742cd437b9a6c698661085f855eb899ddb5de20a3bb1d8a48568b38732"
 CORS_ORIGIN = "http://localhost:5173"
 
 [[kv_namespaces]]
 binding = "KV"
-id = "PLACEHOLDER_SET_AFTER_KV_CREATE"
-preview_id = "PLACEHOLDER_SET_AFTER_KV_CREATE"
+id = "2814a522fc554e818bbd5aae9b8669a3"

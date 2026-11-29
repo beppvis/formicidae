@@ -101,13 +101,23 @@ export function useCanvas(containerRef: React.RefObject<HTMLDivElement>) {
     }
   }, []);
 
-  const onWheel = useCallback(
-    (e: React.WheelEvent<HTMLDivElement>) => {
+  useEffect(() => {
+    const handleWheel = (e: WheelEvent) => {
       if (e.ctrlKey || e.metaKey) {
         e.preventDefault();
         const rect = containerRef.current?.getBoundingClientRect();
-        const mouseX = e.clientX - (rect?.left ?? 0);
-        const mouseY = e.clientY - (rect?.top ?? 0);
+        if (!rect) return;
+        // Only zoom canvas if pointer is inside canvas container
+        if (
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom
+        ) {
+          return;
+        }
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
 
         const { x, y, scale } = vpRef.current;
         const zoomFactor = e.deltaY < 0 ? 1.08 : 0.92;
@@ -121,16 +131,18 @@ export function useCanvas(containerRef: React.RefObject<HTMLDivElement>) {
           y: mouseY - worldY * nextScale,
           scale: nextScale,
         });
-      } else {
+      } else if (containerRef.current?.contains(e.target as Node)) {
         setViewport({
           ...vpRef.current,
           x: vpRef.current.x - e.deltaX,
           y: vpRef.current.y - e.deltaY,
         });
       }
-    },
-    [containerRef, setViewport]
-  );
+    };
+
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    return () => window.removeEventListener('wheel', handleWheel);
+  }, [containerRef, setViewport]);
 
   const setZoom = useCallback(
     (nextScale: number) => {
@@ -188,7 +200,6 @@ export function useCanvas(containerRef: React.RefObject<HTMLDivElement>) {
     onPointerDown,
     onPointerMove,
     onPointerUp,
-    onWheel,
     setZoom,
     fitToScreen,
   };

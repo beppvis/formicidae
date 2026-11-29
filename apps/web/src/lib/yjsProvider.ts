@@ -22,6 +22,7 @@ export class FormicidaeYjsProvider {
   private ws: WebSocket | null = null;
   private destroyed = false;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+  private reconnectAttempts = 0;
   private statusListeners = new Set<StatusListener>();
   private awarenessListeners = new Set<AwarenessListener>();
   private localAwareness: PeerAwareness;
@@ -71,6 +72,7 @@ export class FormicidaeYjsProvider {
 
       ws.onopen = () => {
         if (this.destroyed) return;
+        this.reconnectAttempts = 0;
         this.setStatus('connected');
         // Send our current state vector/update so offline edits merge on reconnect
         const update = Y.encodeStateAsUpdate(this.doc);
@@ -118,11 +120,13 @@ export class FormicidaeYjsProvider {
   }
 
   private scheduleReconnect() {
-    if (this.reconnectTimer || this.destroyed) return;
+    if (this.reconnectTimer || this.destroyed || this.reconnectAttempts >= 5) return;
+    const delay = Math.min(30_000, 3000 * Math.pow(2, this.reconnectAttempts));
+    this.reconnectAttempts += 1;
     this.reconnectTimer = setTimeout(() => {
       this.reconnectTimer = null;
       this.connect();
-    }, 3000);
+    }, delay);
   }
 
   private handleDocUpdate = (update: Uint8Array, origin: unknown) => {

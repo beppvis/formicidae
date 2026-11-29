@@ -49,6 +49,7 @@ export const BoardPage: React.FC = () => {
     duplicateWidget,
     deleteWidget,
     addConnection,
+    updateConnection,
     deleteConnection,
     exportOpenFormat,
   } = useYjs(boardId, boardTitle);
@@ -257,6 +258,7 @@ export const BoardPage: React.FC = () => {
             onDuplicateWidget={duplicateWidget}
             onDeleteWidget={deleteWidget}
             onAddConnection={addConnection}
+            onUpdateConnection={updateConnection}
             onDeleteConnection={deleteConnection}
             onOpenBoard={handleOpenChildBoard}
           />

@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   CheckSquare,
+  File,
   FileText,
   Image,
   LayoutGrid,
@@ -22,6 +23,7 @@ const PALETTE_ITEMS: {
 }[] = [
   { type: 'note',  label: 'Note',        icon: FileText },
   { type: 'image', label: 'Image',       icon: Image },
+  { type: 'pdf',   label: 'PDF',         icon: File },
   { type: 'link',  label: 'Link',        icon: Link2 },
   { type: 'todo',  label: 'To-do list',  icon: CheckSquare },
   { type: 'board', label: 'Board',       icon: LayoutGrid },

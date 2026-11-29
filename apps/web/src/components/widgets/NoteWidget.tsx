@@ -33,10 +33,16 @@ export const NoteWidget: React.FC<NoteWidgetProps> = ({ widget, doc }) => {
 
   return (
     <div
-      className="w-full h-full px-4 py-3.5 text-[14px] leading-[1.55] text-[#111827]"
+      className="w-full h-full min-h-[160px] px-4 py-3.5 text-[14px] leading-[1.55] text-[#111827]"
       onDoubleClick={(e) => {
         e.stopPropagation();
         setEditing(true);
+      }}
+      onClick={(e) => {
+        if (e.detail === 2) {
+          e.stopPropagation();
+          setEditing(true);
+        }
       }}
     >
       {editing ? (

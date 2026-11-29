@@ -17,15 +17,18 @@ export const BoardWidget: React.FC<BoardWidgetProps> = ({
 
   return (
     <div className="w-full h-full flex flex-col overflow-hidden rounded-[5px]">
-      {/* Solid Color Cover */}
-      <button
-        type="button"
-        onClick={() => onOpenBoard(widget.boardId, widget.label)}
+      {/* Solid Color Cover — draggable; double-click to open */}
+      <div
+        onDoubleClick={(e) => {
+          e.stopPropagation();
+          onOpenBoard(widget.boardId, widget.label);
+        }}
+        title="Drag to move · Double-click to open"
         style={{ backgroundColor: widget.cover || '#6366f1' }}
-        className="w-full h-[96px] flex items-center justify-center text-white/90 hover:brightness-95 transition-all relative group/cover"
+        className="w-full h-[96px] flex items-center justify-center text-white/90 hover:brightness-95 transition-all relative"
       >
-        <LayoutGrid className="w-7 h-7" />
-      </button>
+        <LayoutGrid className="w-7 h-7 pointer-events-none" />
+      </div>
 
       {/* Footer Info */}
       <div className="px-3 py-2.5 flex items-center justify-between gap-2 bg-white flex-1">
@@ -52,7 +55,7 @@ export const BoardWidget: React.FC<BoardWidgetProps> = ({
             <div className="text-[14px] font-semibold text-[#111827] truncate">
               {widget.label || 'Untitled Board'}
             </div>
-            <div className="text-[11px] text-[#9ca3af]">Nested board</div>
+            <div className="text-[11px] text-[#9ca3af]">Double-click cover to open</div>
           </div>
         )}
 
